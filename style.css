@@ -1,0 +1,743 @@
+/* ============================================
+   🎵 MUSIC PLAYER - Projeto Desenvolvimento Web
+   
+   Autor: Victor Rodrigues
+   Versão: 1.2 (Refinamento Visual - Semana 1)
+   Data: Outubro 2025
+   
+   Tecnologias: HTML5, CSS3, JavaScript ES6+
+   Design: Inspirado no Spotify Premium
+   
+   Refinamentos Visuais (v1.2):
+   - Paleta de cores refinada com verde neon sutil
+   - Gradientes complexos e sombras suaves
+   - Glassmorphism nos cards e inputs
+   - Transições mais fluidas e elegantes
+   - Tipografia aprimorada com letter-spacing
+   - Efeitos de brilho e depth melhorados
+   ============================================ */
+
+/* ============================================
+   COPILOT: Reset e configurações globais
+   ============================================ */
+
+/* Copilot: Remove margens e padding padrão do navegador */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Copilot: Inclui padding e border no cálculo da largura total */
+}
+
+/* 
+   Copilot: REFINAMENTO - Background mais sofisticado
+   - Gradiente radial adicionado para profundidade
+   - Tom de verde neon sutil no canto superior
+   - Efeito de texture com múltiplas camadas
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Copilot: Fonte moderna e legível */
+    background: 
+        radial-gradient(ellipse at top right, rgba(29, 185, 84, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at bottom left, rgba(30, 215, 96, 0.08) 0%, transparent 50%),
+        linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0f0f0f 100%);
+    /* Copilot: Background fixo que não rola com o conteúdo */
+    background-attachment: fixed;
+    color: #ffffff; /* Copilot: Texto branco para contraste */
+    min-height: 100vh; /* Copilot: Garante que o body ocupe toda a altura da tela */
+    display: flex;
+    flex-direction: column; /* Copilot: Organiza header, main e footer verticalmente */
+    
+    /* Copilot: Animação de fade-in inicial da página */
+    opacity: 0; /* Copilot: Começa invisível */
+    animation: fadeInPage 0.8s ease-in forwards; /* Copilot: Anima para opacidade total */
+}
+
+/* ============================================
+   COPILOT: ANIMAÇÕES E KEYFRAMES
+   ============================================ */
+
+/* 
+   Copilot: O que são KEYFRAMES?
+   - Keyframes definem os estados de uma animação em diferentes momentos
+   - @keyframes cria uma animação nomeada que pode ser reutilizada
+   - from = início (0%), to = fim (100%)
+   - Podemos usar porcentagens para criar animações mais complexas (0%, 50%, 100%)
+*/
+
+/* Copilot: Animação de fade-in para a página inteira */
+@keyframes fadeInPage {
+    from {
+        opacity: 0; /* Copilot: Começa invisível */
+        transform: translateY(20px); /* Copilot: Começa levemente deslocado para baixo */
+    }
+    to {
+        opacity: 1; /* Copilot: Termina totalmente visível */
+        transform: translateY(0); /* Copilot: Retorna à posição original */
+    }
+}
+
+/* Copilot: Animação de fade-in para os cards de música */
+@keyframes fadeInCard {
+    from {
+        opacity: 0; /* Copilot: Card invisível */
+        transform: translateY(30px) scale(0.95); /* Copilot: Vem de baixo e menor */
+    }
+    to {
+        opacity: 1; /* Copilot: Card visível */
+        transform: translateY(0) scale(1); /* Copilot: Posição e tamanho normais */
+    }
+}
+
+/* Copilot: Animação de pulso para o botão quando clicado */
+@keyframes pulseButton {
+    0% {
+        transform: scale(1); /* Copilot: Tamanho normal */
+    }
+    50% {
+        transform: scale(1.05); /* Copilot: Aumenta 5% no meio */
+        box-shadow: 0 8px 20px rgba(29, 185, 84, 0.6); /* Copilot: Sombra mais forte */
+    }
+    100% {
+        transform: scale(1); /* Copilot: Volta ao normal */
+    }
+}
+
+/* Copilot: Animação de shake para mensagens de erro/alerta */
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0); /* Copilot: Posição normal */
+    }
+    10%, 30%, 50%, 70%, 90% {
+        transform: translateX(-5px); /* Copilot: Move para esquerda */
+    }
+    20%, 40%, 60%, 80% {
+        transform: translateX(5px); /* Copilot: Move para direita */
+    }
+}
+
+/* Copilot: Animação de slide-in para mensagens de sucesso */
+@keyframes slideInDown {
+    from {
+        opacity: 0; /* Copilot: Começa invisível */
+        transform: translateY(-50px); /* Copilot: Vem de cima */
+    }
+    to {
+        opacity: 1; /* Copilot: Fica visível */
+        transform: translateY(0); /* Copilot: Posição normal */
+    }
+}
+
+/* Copilot: Animação de fade-out para remover elementos suavemente */
+@keyframes fadeOut {
+    from {
+        opacity: 1; /* Copilot: Visível */
+    }
+    to {
+        opacity: 0; /* Copilot: Invisível */
+        transform: translateY(-20px); /* Copilot: Sobe levemente */
+    }
+}
+
+/* 
+   Copilot: Animação de brilho sutil para hover
+   - NOTA: Esta animação foi DESATIVADA na versão 1.1 por causar conflitos
+   - Estava sendo aplicada no .musica-card:hover e sobrescrevia fadeInCard
+   - Mantida no código para referência futura, mas NÃO está em uso
+   - Se quiser reativar, aplicar em um pseudo-elemento (::before) ao invés do card
+*/
+@keyframes glow {
+    0%, 100% {
+        box-shadow: 0 8px 20px rgba(29, 185, 84, 0.4); /* Copilot: Brilho normal */
+    }
+    50% {
+        box-shadow: 0 8px 30px rgba(29, 185, 84, 0.7); /* Copilot: Brilho mais intenso */
+    }
+}
+
+/* ============================================
+   COPILOT: Estilos do Header
+   ============================================ */
+
+/* 
+   Copilot: REFINAMENTO - Header com glassmorphism e brilho neon
+   - Backdrop blur para efeito de vidro fosco
+   - Borda superior com verde neon sutil
+   - Sombra mais profunda e sofisticada
+   - Gradiente melhorado com mais depth
+*/
+header {
+    background: linear-gradient(135deg, 
+        rgba(29, 185, 84, 0.95) 0%, 
+        rgba(30, 215, 96, 0.9) 50%,
+        rgba(24, 170, 78, 0.95) 100%
+    ); 
+    /* Copilot: Backdrop blur cria efeito glassmorphism */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 2.5rem 2rem; /* Copilot: Padding levemente aumentado */
+    text-align: center;
+    box-shadow: 
+        0 4px 16px rgba(0, 0, 0, 0.4),
+        0 1px 0 rgba(29, 185, 84, 0.3) inset; /* Copilot: Borda interna luminosa */
+    position: relative;
+    /* Copilot: Borda superior com efeito neon */
+    border-top: 2px solid rgba(30, 215, 96, 0.6);
+}
+
+/* Copilot: REFINAMENTO - Tipografia melhorada */
+header h1 {
+    font-size: 2.8rem; /* Copilot: Levemente maior */
+    font-weight: 700; /* Copilot: Mais bold */
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px; /* Copilot: Spacing negativo para elegância */
+    text-shadow: 
+        0 2px 10px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(255, 255, 255, 0.1); /* Copilot: Sombra dupla para profundidade */
+}
+
+header p {
+    font-size: 1.1rem;
+    opacity: 0.95; /* Copilot: Levemente mais visível */
+    font-weight: 300; /* Copilot: Mais leve para contraste com h1 */
+    letter-spacing: 0.3px; /* Copilot: Melhor legibilidade */
+}
+
+/* ============================================
+   COPILOT: Campo de Busca
+   ============================================ */
+
+.busca-container {
+    margin-top: 1.8rem; /* Copilot: Espaçamento aumentado */
+}
+
+/* 
+   Copilot: REFINAMENTO - Input com glassmorphism e neon
+   - Background glass com blur
+   - Borda com gradient neon sutil
+   - Sombra interna para depth
+   - Transições mais suaves
+*/
+#busca {
+    width: 100%; /* Copilot: Campo ocupa toda a largura disponível */
+    max-width: 550px; /* Copilot: Largura máxima aumentada */
+    padding: 1rem 1.5rem; /* Copilot: Padding mais generoso */
+    font-size: 1rem;
+    border: 2px solid rgba(255, 255, 255, 0.15); /* Copilot: Borda sutil */
+    border-radius: 30px; /* Copilot: Mais arredondado */
+    background: rgba(255, 255, 255, 0.08); /* Copilot: Glass effect */
+    backdrop-filter: blur(12px); /* Copilot: Blur para glassmorphism */
+    -webkit-backdrop-filter: blur(12px);
+    color: #ffffff; /* Copilot: Texto branco */
+    outline: none; /* Copilot: Remove borda padrão do navegador ao focar */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Copilot: Easing mais suave */
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.15),
+        inset 0 1px 2px rgba(255, 255, 255, 0.1); /* Copilot: Sombra dupla */
+}
+
+/* Copilot: Estilo do placeholder (texto de exemplo dentro do input) */
+#busca::placeholder {
+    color: rgba(255, 255, 255, 0.6); /* Copilot: Placeholder mais visível */
+    font-weight: 300;
+}
+
+/* 
+   Copilot: REFINAMENTO - Focus com efeito neon
+   - Borda com gradient verde neon
+   - Brilho externo verde
+   - Background mais transparente
+*/
+#busca:focus {
+    background: rgba(255, 255, 255, 0.12); /* Copilot: Mais transparente */
+    border-color: rgba(30, 215, 96, 0.6); /* Copilot: Verde neon */
+    transform: scale(1.02) translateY(-1px); /* Copilot: Lift effect */
+    box-shadow: 
+        0 8px 24px rgba(0, 0, 0, 0.2),
+        0 0 0 4px rgba(30, 215, 96, 0.15),
+        0 0 20px rgba(30, 215, 96, 0.3),
+        inset 0 1px 2px rgba(255, 255, 255, 0.15); /* Copilot: Múltiplas sombras */
+}
+
+/* ============================================
+   COPILOT: Formulário de Adicionar Música
+   ============================================ */
+
+/* 
+   Copilot: REFINAMENTO - Section com glassmorphism
+   - Background com gradiente sutil
+   - Border com brilho interno
+   - Sombras profundas
+*/
+.adicionar-musica {
+    background: linear-gradient(135deg, 
+        rgba(40, 40, 40, 0.9) 0%, 
+        rgba(32, 32, 32, 0.95) 100%
+    ); 
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 2rem;
+    border-radius: 16px; /* Copilot: Border radius aumentado */
+    margin-bottom: 2.5rem; /* Copilot: Espaço maior */
+    box-shadow: 
+        0 8px 24px rgba(0, 0, 0, 0.5),
+        0 2px 8px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05); /* Copilot: Sombras múltiplas */
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Copilot: Borda sutil */
+}
+
+.adicionar-musica h2 {
+    font-size: 1.6rem; /* Copilot: Levemente maior */
+    margin-bottom: 1.5rem;
+    color: #1ed760; /* Copilot: Verde mais brilhante */
+    font-weight: 600;
+    letter-spacing: -0.3px; /* Copilot: Spacing negativo para elegância */
+    text-shadow: 0 0 20px rgba(30, 215, 96, 0.3); /* Copilot: Brilho sutil */
+}
+
+#form-adicionar {
+    display: flex; /* Copilot: Organiza os inputs em linha */
+    flex-wrap: wrap; /* Copilot: Quebra linha em telas pequenas */
+    gap: 1rem; /* Copilot: Espaçamento entre os campos */
+    align-items: center; /* Copilot: Alinha verticalmente ao centro */
+}
+
+/* 
+   Copilot: REFINAMENTO - Inputs com glassmorphism
+   - Background glass com blur
+   - Bordas sutis com transição
+   - Sombras internas para depth
+*/
+#form-adicionar input {
+    flex: 1; /* Copilot: Campos crescem igualmente */
+    min-width: 200px; /* Copilot: Largura mínima para não ficarem muito estreitos */
+    padding: 0.9rem 1.2rem; /* Copilot: Padding aumentado */
+    border: 2px solid rgba(255, 255, 255, 0.08); /* Copilot: Borda mais sutil */
+    border-radius: 12px; /* Copilot: Mais arredondado */
+    background: rgba(255, 255, 255, 0.04); /* Copilot: Glass effect */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #ffffff;
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Copilot: Easing suave */
+    box-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.15),
+        inset 0 1px 2px rgba(255, 255, 255, 0.05);
+}
+
+/* 
+   Copilot: REFINAMENTO - Focus com neon effect
+   - Borda verde brilhante
+   - Múltiplas sombras com glow
+   - Lift sutil
+*/
+#form-adicionar input:focus {
+    border-color: rgba(30, 215, 96, 0.6); /* Copilot: Verde neon */
+    background: rgba(255, 255, 255, 0.08); /* Copilot: Mais transparente */
+    transform: scale(1.01) translateY(-1px); /* Copilot: Lift effect */
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.2),
+        0 0 0 3px rgba(30, 215, 96, 0.12),
+        0 0 16px rgba(30, 215, 96, 0.25),
+        inset 0 1px 2px rgba(255, 255, 255, 0.1);
+}
+
+/* 
+   Copilot: REFINAMENTO - Botão premium com gradiente
+   - Gradiente verde vibrante
+   - Sombras múltiplas com glow
+   - Transições suaves
+*/
+#form-adicionar button {
+    padding: 0.9rem 2.5rem; /* Copilot: Padding mais generoso */
+    background: linear-gradient(135deg, 
+        #1ed760 0%, 
+        #1db954 50%,
+        #18a548 100%
+    ); /* Copilot: Gradiente verde premium */
+    color: #ffffff;
+    border: none;
+    border-radius: 30px; /* Copilot: Mais arredondado */
+    font-size: 1rem;
+    font-weight: 600; /* Copilot: Semi-bold */
+    letter-spacing: 0.3px; /* Copilot: Melhor legibilidade */
+    cursor: pointer; /* Copilot: Cursor de mão ao passar */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Copilot: Easing suave */
+    box-shadow: 
+        0 4px 12px rgba(29, 185, 84, 0.4),
+        0 2px 6px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2); /* Copilot: Sombras múltiplas */
+}
+
+#form-adicionar button:hover {
+    transform: scale(1.05) translateY(-2px); /* Copilot: Lift mais pronunciado */
+    box-shadow: 
+        0 8px 24px rgba(29, 185, 84, 0.5),
+        0 4px 12px rgba(0, 0, 0, 0.4),
+        0 0 30px rgba(30, 215, 96, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25); /* Copilot: Glow intenso */
+    background: linear-gradient(135deg, 
+        #20f56e 0%, 
+        #1ed760 50%,
+        #1ac252 100%
+    ); /* Copilot: Gradiente mais brilhante no hover */
+}
+
+#form-adicionar button:active {
+    transform: scale(0.98) translateY(0); /* Copilot: Efeito de "pressionar" */
+    animation: pulseButton 0.6s ease; /* Copilot: Aplica animação de pulso ao clicar */
+}
+
+/* ============================================
+   COPILOT: Estilos do Main Content
+   ============================================ */
+
+main {
+    flex: 1; /* Copilot: Faz o main crescer e empurrar o footer para baixo */
+    padding: 3rem 2rem;
+    max-width: 1400px; /* Copilot: Limita largura em telas muito grandes */
+    width: 100%;
+    margin: 0 auto; /* Copilot: Centraliza o conteúdo */
+}
+
+/* ============================================
+   COPILOT: Lista de Músicas (Grid Container)
+   ============================================ */
+
+#lista-de-musicas {
+    display: grid; /* Copilot: Grid permite layout responsivo e organizado */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Copilot: Colunas que se ajustam automaticamente */
+    gap: 2rem; /* Copilot: Espaçamento entre os cards */
+    padding: 1rem 0;
+    /* 
+       Copilot: BUG CORRIGIDO - Alinhamento estável do grid
+       - align-items: start previne que cards cresçam desigualmente
+       - Garante que hover não desloque cards adjacentes
+    */
+    align-items: start; /* Copilot: Alinha cards no topo da célula do grid */
+}
+
+/* ============================================
+   COPILOT: Cards de Música (Estilo Principal)
+   ============================================ */
+
+/* 
+   Copilot: REFINAMENTO - Cards com glassmorphism e profundidade
+   - Background com leve gradiente para depth
+   - Borda sutil com brilho interno
+   - Sombras múltiplas para efeito 3D
+   - Border radius aumentado para modernidade
+*/
+.musica-card {
+    background: linear-gradient(135deg, 
+        rgba(40, 40, 40, 0.95) 0%, 
+        rgba(32, 32, 32, 0.98) 100%
+    ); /* Copilot: Gradiente sutil para profundidade */
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Copilot: Borda sutil */
+    border-radius: 16px; /* Copilot: Mais arredondado */
+    padding: 1.5rem;
+    cursor: pointer; /* Copilot: Indica que o card é clicável */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Copilot: Easing suave */
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.5),
+        0 2px 4px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.05); /* Copilot: Múltiplas sombras */
+    display: flex;
+    flex-direction: column; /* Copilot: Organiza imagem e texto verticalmente */
+    gap: 1rem; /* Copilot: Espaçamento entre os elementos internos */
+    overflow: hidden; /* Copilot: BUG FIX - Previne que imagem vaze ao dar zoom */
+    position: relative; /* Copilot: BUG FIX - Necessário para z-index funcionar */
+    will-change: transform, box-shadow; /* Copilot: Otimiza performance das animações */
+    backdrop-filter: blur(8px); /* Copilot: Glass effect */
+    -webkit-backdrop-filter: blur(8px);
+    
+    /* 
+       Copilot: BUG CORRIGIDO - Aplica animação de fade-in ao card
+       - Removido opacity: 0 inicial que causava desaparecimento
+       - A animação usa 'forwards' para manter opacity: 1 ao finalizar
+    */
+    animation: fadeInCard 0.5s ease-out forwards; /* Copilot: Anima a entrada do card */
+}
+
+/* 
+   Copilot: animation-delay cria efeito cascata (cards aparecem um após o outro)
+   - :nth-child() seleciona cada card pela posição
+   - Cada card tem um delay diferente para criar efeito sequencial
+*/
+.musica-card:nth-child(1) { animation-delay: 0.1s; }
+.musica-card:nth-child(2) { animation-delay: 0.2s; }
+.musica-card:nth-child(3) { animation-delay: 0.3s; }
+.musica-card:nth-child(4) { animation-delay: 0.4s; }
+.musica-card:nth-child(5) { animation-delay: 0.5s; }
+.musica-card:nth-child(6) { animation-delay: 0.6s; }
+.musica-card:nth-child(n+7) { animation-delay: 0.7s; } /* Copilot: Cards 7+ aparecem juntos */
+
+/* 
+   Copilot: REFINAMENTO - Efeito hover premium com neon
+   - Background mais claro com gradiente
+   - Borda verde neon sutil
+   - Sombra verde intensa com múltiplas camadas
+   - Transform com lift e scale suave
+   - Mantém estabilidade (sem bugs de desaparecimento)
+*/
+.musica-card:hover {
+    background: linear-gradient(135deg, 
+        rgba(45, 45, 45, 0.98) 0%, 
+        rgba(38, 38, 38, 1) 100%
+    ); /* Copilot: Gradiente mais claro no hover */
+    border-color: rgba(30, 215, 96, 0.3); /* Copilot: Borda verde neon */
+    transform: translateY(-12px) scale(1.015); /* Copilot: Lift effect mais pronunciado */
+    box-shadow: 
+        0 16px 32px rgba(0, 0, 0, 0.6),
+        0 8px 16px rgba(29, 185, 84, 0.3),
+        0 0 0 1px rgba(30, 215, 96, 0.2),
+        0 0 40px rgba(29, 185, 84, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1); /* Copilot: Múltiplas sombras com neon */
+    z-index: 10; /* Copilot: BUG FIX - Garante que card fique acima dos outros */
+    /* Copilot: Garantindo que o card permaneça visível */
+    opacity: 1 !important; /* Copilot: Force a opacidade total */
+    visibility: visible !important; /* Copilot: Garante visibilidade */
+}
+
+/* ============================================
+   COPILOT: Imagem da Capa
+   ============================================ */
+
+/* 
+   Copilot: REFINAMENTO - Imagens com sombras profundas
+   - Border radius aumentado
+   - Sombras múltiplas para depth
+   - Transição mais suave
+*/
+.musica-card img {
+    width: 100%; /* Copilot: Imagem ocupa toda a largura do card */
+    aspect-ratio: 1 / 1; /* Copilot: Mantém proporção quadrada (igual ao Spotify) */
+    object-fit: cover; /* Copilot: Recorta a imagem sem distorcer */
+    border-radius: 12px; /* Copilot: Mais arredondado */
+    box-shadow: 
+        0 8px 16px rgba(0, 0, 0, 0.6),
+        0 4px 8px rgba(0, 0, 0, 0.4); /* Copilot: Sombras múltiplas */
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); /* Copilot: Transição suave */
+    /* 
+       Copilot: BUG CORRIGIDO - Overflow contido
+       - Adicionado overflow: hidden no card pai (via border-radius)
+       - Isso previne que a imagem "vaze" do card ao dar zoom
+    */
+    will-change: transform; /* Copilot: Otimiza performance da animação */
+}
+
+/* ============================================
+   COPILOT: Informações da Música
+   ============================================ */
+
+.musica-info {
+    display: flex;
+    flex-direction: column; /* Copilot: Título e artista em linhas separadas */
+    gap: 0.4rem; /* Copilot: Gap reduzido */
+}
+
+/* Copilot: REFINAMENTO - Tipografia melhorada */
+.musica-info h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #ffffff; /* Copilot: Título em branco para destaque */
+    letter-spacing: -0.2px; /* Copilot: Spacing negativo para elegância */
+    line-height: 1.3; /* Copilot: Altura de linha melhorada */
+}
+
+.musica-info p {
+    font-size: 0.9rem;
+    color: #b3b3b3; /* Copilot: Artista em cinza claro (estilo Spotify) */
+    font-weight: 400;
+    letter-spacing: 0.2px; /* Copilot: Melhor legibilidade */
+}
+
+/* ============================================
+   COPILOT: Estilos do Footer
+   ============================================ */
+
+/* 
+   Copilot: REFINAMENTO - Footer com glassmorphism
+   - Background com gradiente sutil
+   - Border top com brilho
+   - Sombra superior para separação
+*/
+footer {
+    background: linear-gradient(180deg, 
+        rgba(18, 18, 18, 0.95) 0%, 
+        rgba(10, 10, 10, 0.98) 100%
+    ); 
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 2.5rem 2rem; /* Copilot: Padding aumentado */
+    text-align: center;
+    border-top: 1px solid rgba(30, 215, 96, 0.15); /* Copilot: Linha verde sutil */
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3); /* Copilot: Sombra superior */
+}
+
+footer p {
+    margin: 0.5rem 0;
+    color: #999999; /* Copilot: Cinza mais claro */
+    font-size: 0.9rem;
+    font-weight: 300; /* Copilot: Peso mais leve */
+    letter-spacing: 0.3px; /* Copilot: Melhor legibilidade */
+}
+
+/* ============================================
+   COPILOT: Responsividade para Mobile
+   ============================================ */
+
+/* Copilot: Em telas pequenas (tablets e celulares) */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem; /* Copilot: Título menor em mobile */
+    }
+
+    header p {
+        font-size: 1rem;
+    }
+
+    main {
+        padding: 2rem 1rem; /* Copilot: Menos padding lateral em telas pequenas */
+    }
+
+    #lista-de-musicas {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Copilot: Cards menores em mobile */
+        gap: 1.5rem;
+    }
+
+    .musica-card {
+        padding: 1rem;
+    }
+
+    /* Copilot: Formulário em coluna em tablets */
+    #form-adicionar {
+        flex-direction: column; /* Copilot: Empilha os campos verticalmente */
+    }
+
+    #form-adicionar input {
+        width: 100%; /* Copilot: Campos ocupam toda a largura */
+    }
+
+    #form-adicionar button {
+        width: 100%; /* Copilot: Botão também ocupa toda a largura */
+    }
+}
+
+/* Copilot: Em telas muito pequenas (smartphones) */
+@media (max-width: 480px) {
+    #lista-de-musicas {
+        grid-template-columns: 1fr; /* Copilot: Uma coluna só em celulares pequenos */
+        gap: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.8rem;
+    }
+
+    /* Copilot: Campo de busca ocupa toda a largura em mobile */
+    #busca {
+        max-width: 100%;
+    }
+
+    /* Copilot: Ajusta padding do formulário em mobile */
+    .adicionar-musica {
+        padding: 1.5rem 1rem;
+    }
+}
+
+/* ============================================
+   COPILOT: Mensagens de Alerta e Feedback
+   ============================================ */
+
+/* 
+   Copilot: Container de alerta fixo no topo da tela
+   - position: fixed mantém o elemento sempre visível no topo
+   - z-index alto garante que fique acima de outros elementos
+*/
+.alerta-container {
+    position: fixed; /* Copilot: Posição fixa na tela */
+    top: 20px; /* Copilot: 20px do topo */
+    left: 50%; /* Copilot: Começa no meio horizontal */
+    transform: translateX(-50%); /* Copilot: Centraliza perfeitamente */
+    z-index: 1000; /* Copilot: Fica acima de todos os elementos */
+    width: 90%;
+    max-width: 500px;
+}
+
+/* 
+   Copilot: REFINAMENTO - Alerta premium com glassmorphism
+   - Background com gradiente vibrante
+   - Múltiplas sombras com neon
+   - Borda com brilho
+*/
+.alerta-sucesso {
+    background: linear-gradient(135deg, 
+        #1ed760 0%, 
+        #1db954 50%,
+        #18a548 100%
+    ); /* Copilot: Gradiente verde premium */
+    color: #ffffff;
+    padding: 1.2rem 2rem; /* Copilot: Padding mais generoso */
+    border-radius: 16px; /* Copilot: Mais arredondado */
+    box-shadow: 
+        0 12px 32px rgba(29, 185, 84, 0.5),
+        0 4px 16px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.2) inset,
+        0 0 40px rgba(30, 215, 96, 0.3); /* Copilot: Múltiplas sombras com glow */
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: center;
+    animation: slideInDown 0.5s ease-out; /* Copilot: Animação de entrada */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem; /* Copilot: Espaçamento entre ícone e texto */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15); /* Copilot: Borda sutil */
+}
+
+/* Copilot: Classe para remover o alerta com animação */
+.alerta-saindo {
+    animation: fadeOut 0.5s ease-out forwards; /* Copilot: Animação de saída */
+}
+
+/* Copilot: Mensagem de "nenhuma música encontrada" */
+.mensagem-vazia {
+    text-align: center;
+    color: #b3b3b3;
+    font-size: 1.2rem;
+    padding: 3rem;
+    animation: shake 0.5s ease-out; /* Copilot: Animação de shake */
+}
+
+/* ============================================
+   COPILOT: Melhorias de UX e Microinterações
+   ============================================ */
+
+/* 
+   Copilot: Por que usar animações suaves?
+   - Melhoram a experiência do usuário (UX)
+   - Tornam a interface mais agradável e profissional
+   - Dão feedback visual das ações do usuário
+   - Criam sensação de fluidez e modernidade
+   - IMPORTANTE: Devem ser sutis para não cansar o usuário
+*/
+
+/* 
+   Copilot: BUG CORRIGIDO - Zoom suave na imagem
+   - PROBLEMA: transform genérico em todas as imgs causava conflitos
+   - SOLUÇÃO: Transição aplicada diretamente na imagem do card
+   - Reduzido zoom de 1.05 para 1.03 (mais sutil e estável)
+*/
+.musica-card:hover img {
+    transform: scale(1.03); /* Copilot: Aumenta apenas 3% (sutil e profissional) */
+}
+
+/* Copilot: Cursor pointer em elementos clicáveis */
+button, 
+.musica-card,
+input[type="submit"] {
+    cursor: pointer; /* Copilot: Indica que o elemento é interativo */
+}
