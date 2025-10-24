@@ -1,8 +1,9 @@
 # 🎵 Music Player - Projeto de Desenvolvimento Web
 
-![Versão](https://img.shields.io/badge/versão-1.1-green)
+![Versão](https://img.shields.io/badge/versão-1.2-green)
 ![Status](https://img.shields.io/badge/status-pronto%20para%20deploy-success)
 ![Bugs](https://img.shields.io/badge/bugs-0%20conhecidos-brightgreen)
+![Design](https://img.shields.io/badge/design-premium-blue)
 
 ## 📖 Sobre o Projeto
 
@@ -51,11 +52,27 @@ devweb-projeto-victor/
 
 O projeto foi desenvolvido com foco em:
 
-- **Interface moderna** inspirada no Spotify
-- **Paleta de cores escuras** com destaques em verde (#1db954)
-- **Animações suaves** que melhoram a experiência do usuário
+- **Interface moderna premium** inspirada no Spotify Premium
+- **Glassmorphism** - Efeitos de vidro fosco com backdrop-filter
+- **Paleta de cores refinada** com tons escuros e verde neon (#1ed760)
+- **Gradientes complexos** em backgrounds, cards e botões
+- **Sombras múltiplas** para profundidade e efeito 3D
+- **Animações suaves** com cubic-bezier personalizado
+- **Tipografia aprimorada** com letter-spacing otimizado
 - **Responsividade total** usando CSS Grid e Flexbox
 - **Acessibilidade** com atributos ARIA e textos alternativos
+
+### ✨ Refinamentos Visuais (v1.2):
+
+- ✅ Background radial com verde neon sutil
+- ✅ Header com glassmorphism e text-shadow
+- ✅ Campo de busca com efeito glass e neon focus
+- ✅ Cards com gradientes sutis e bordas luminosas
+- ✅ Hover premium com lift effect e múltiplas sombras
+- ✅ Imagens com border-radius maior e shadows profundas
+- ✅ Formulário com inputs glass e botão com gradiente vibrante
+- ✅ Footer com glassmorphism e borda verde sutil
+- ✅ Alerta de sucesso premium com múltiplos efeitos
 
 ---
 

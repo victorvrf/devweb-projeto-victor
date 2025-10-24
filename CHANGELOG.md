@@ -4,6 +4,100 @@ Todas as mudanças notáveis neste projeto serão documentadas aqui.
 
 ---
 
+## [1.2] - 2025-10-24 (Refinamento Visual - Semana 1)
+
+### ✨ Refinamentos Visuais Premium
+
+#### Background e Layout Geral
+- **Background radial aprimorado** com verde neon sutil nos cantos
+- Gradiente triplo para maior profundidade visual
+- `background-attachment: fixed` para efeito parallax
+- Tons mais escuros (#0a0a0a, #1a1a1a) para contraste premium
+
+#### Header
+- **Glassmorphism** com `backdrop-filter: blur(10px)`
+- Gradiente verde mais vibrante (135deg)
+- Borda superior com efeito neon verde
+- Text-shadow duplo para profundidade
+- Tipografia refinada com letter-spacing negativo
+- Padding aumentado para mais respiro visual
+
+#### Campo de Busca
+- **Efeito glass** com background transparente e blur
+- Borda com transição suave para verde neon no focus
+- Múltiplas sombras (externa + interna + glow)
+- Transform com lift effect ao focar
+- Border-radius aumentado para 30px
+- Placeholder mais visível
+
+#### Cards de Música
+- **Background com gradiente sutil** para depth
+- Borda luminosa com `rgba(255, 255, 255, 0.05)`
+- Border-radius aumentado para 16px
+- Múltiplas sombras (externa + profunda + inset)
+- Glassmorphism com backdrop-filter
+- **Hover premium:**
+  - Lift de 12px (anteriormente 8px)
+  - Borda verde neon ao hover
+  - 5 camadas de sombras com efeito neon
+  - Gradiente background mais claro
+  - Scale otimizado para 1.015
+
+#### Imagens
+- Border-radius aumentado para 12px
+- Sombras duplas para profundidade 3D
+- Transição com cubic-bezier personalizado
+- Zoom suave de 1.03 no hover
+- Shadow intensificada no hover do card
+
+#### Formulário
+- **Section com glassmorphism** e gradiente
+- Inputs com efeito glass e blur
+- Focus com múltiplas sombras neon
+- **Botão premium:**
+  - Gradiente verde vibrante em 3 stops
+  - Sombras múltiplas com glow verde
+  - Hover com lift de 2px e brilho intenso
+  - Gradiente mais claro no hover
+  - Letter-spacing para legibilidade
+
+#### Footer
+- Glassmorphism com gradiente vertical
+- Borda superior verde neon sutil
+- Shadow superior para separação
+- Tipografia refinada com letter-spacing
+
+#### Alerta de Sucesso
+- Gradiente premium em 3 stops
+- 4 camadas de sombras com neon
+- Glassmorphism com blur
+- Borda luminosa interna
+- Padding aumentado
+- Border-radius 16px
+
+### ⚡ Melhorias de Performance
+
+- Transições com `cubic-bezier(0.4, 0, 0.2, 1)` para suavidade
+- `will-change` otimizado nos cards e imagens
+- Uso estratégico de `backdrop-filter` para performance
+- Animações GPU-accelerated
+
+### 🎨 Tipografia
+
+- Letter-spacing negativo em títulos grandes (-0.5px)
+- Letter-spacing positivo em textos pequenos (0.2-0.3px)
+- Font-weight otimizado (300, 400, 600, 700)
+- Line-height melhorado para legibilidade
+
+### 📱 Responsividade Mantida
+
+- Todas as melhorias visuais funcionam em mobile
+- Media queries preservadas
+- Glassmorphism com fallback para navegadores antigos
+- Performance otimizada em dispositivos móveis
+
+---
+
 ## [1.1] - 2025-10-24 (Correção de Bugs Pré-Deploy)
 
 ### 🐞 Bugs Corrigidos
