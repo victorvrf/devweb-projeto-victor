@@ -4,7 +4,7 @@
     <!-- 
         🎵 MUSIC PLAYER - Projeto Desenvolvimento Web
         Autor: Victor Rodrigues
-        Versão: 1.1 (Bugs Corrigidos - Pré-Deploy)
+        Versão: 2.0 (Layout com Sidebar Fixa)
         Data: Outubro 2025
         Tecnologias: HTML5, CSS3, JavaScript ES6+
     -->
@@ -16,69 +16,112 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- Copilot: Título que aparece na aba do navegador -->
-    <title>Music Player - Seu Player de Músicas</title>
+    <title>Minha Biblioteca Musical - Player Moderno</title>
     
     <!-- Copilot: Link para o arquivo CSS externo onde ficam todos os estilos -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Copilot: Header é o cabeçalho do site, contém o título principal -->
-    <header>
-        <h1>🎵 Music Player</h1>
-        <p>Sua biblioteca musical pessoal</p>
+    <!-- Copilot: Container principal com layout flexbox (sidebar + conteúdo) -->
+    <div class="app-container">
         
-        <!-- Copilot: Campo de busca para filtrar músicas em tempo real -->
-        <div class="busca-container">
-            <input 
-                type="text" 
-                id="busca" 
-                placeholder="🔍 Buscar música ou artista..."
-                aria-label="Campo de busca de músicas"
-            >
+        <!-- ============================================
+             COPILOT: SIDEBAR - Menu Lateral Fixo
+             ============================================ -->
+        <!-- Copilot: Sidebar fixa à esquerda com navegação principal -->
+        <aside class="sidebar">
+            <!-- Copilot: Logo/Título da aplicação no topo da sidebar -->
+            <div class="sidebar-header">
+                <h1>🎵 Music Player</h1>
+                <p>Biblioteca Musical</p>
+            </div>
+            
+            <!-- Copilot: Menu de navegação vertical -->
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active">
+                        <span class="nav-icon">🏠</span>
+                        <span class="nav-text">Home</span>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-icon">🔍</span>
+                        <span class="nav-text">Buscar</span>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-icon">➕</span>
+                        <span class="nav-text">Adicionar Música</span>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- Copilot: Footer da sidebar com informações do desenvolvedor -->
+            <div class="sidebar-footer">
+                <p>&copy; 2025 Music Player</p>
+                <p>Victor Rodrigues</p>
+            </div>
+        </aside>
+
+        <!-- ============================================
+             COPILOT: CONTEÚDO PRINCIPAL
+             ============================================ -->
+        <!-- Copilot: Container principal que ocupa o resto da tela -->
+        <div class="main-content">
+            
+            <!-- Copilot: Header fixo no topo do conteúdo com busca -->
+            <header class="content-header">
+                <h2>Sua Biblioteca Musical</h2>
+                
+                <!-- Copilot: Campo de busca para filtrar músicas em tempo real -->
+                <div class="busca-container">
+                    <input 
+                        type="text" 
+                        id="busca" 
+                        placeholder="🔍 Buscar música ou artista..."
+                        aria-label="Campo de busca de músicas"
+                    >
+                </div>
+            </header>
+
+            <!-- Copilot: Área de conteúdo com scroll independente -->
+            <main class="content-area">
+                <!-- Copilot: Formulário para adicionar novas músicas à biblioteca -->
+                <section class="adicionar-musica" id="secao-adicionar">
+                    <h2>➕ Adicionar Nova Música</h2>
+                    <form id="form-adicionar">
+                        <input 
+                            type="text" 
+                            id="input-titulo" 
+                            placeholder="Título da música" 
+                            required
+                            aria-label="Título da música"
+                        >
+                        <input 
+                            type="text" 
+                            id="input-artista" 
+                            placeholder="Nome do artista" 
+                            required
+                            aria-label="Nome do artista"
+                        >
+                        <input 
+                            type="url" 
+                            id="input-capa" 
+                            placeholder="URL da capa (imagem)" 
+                            required
+                            aria-label="URL da capa da música"
+                        >
+                        <button type="submit">Adicionar Música</button>
+                    </form>
+                </section>
+                
+                <!-- Copilot: Section com id específico onde o JavaScript vai inserir as músicas dinamicamente -->
+                <section id="secao-lista">
+                    <section id="lista-de-musicas">
+                        <!-- Copilot: Este espaço será preenchido via JavaScript com os cards de música -->
+                    </section>
+                </section>
+            </main>
         </div>
-    </header>
-
-    <!-- Copilot: Main contém o conteúdo principal da página -->
-    <main>
-        <!-- Copilot: Formulário para adicionar novas músicas à biblioteca -->
-        <section class="adicionar-musica">
-            <h2>➕ Adicionar Nova Música</h2>
-            <form id="form-adicionar">
-                <input 
-                    type="text" 
-                    id="input-titulo" 
-                    placeholder="Título da música" 
-                    required
-                    aria-label="Título da música"
-                >
-                <input 
-                    type="text" 
-                    id="input-artista" 
-                    placeholder="Nome do artista" 
-                    required
-                    aria-label="Nome do artista"
-                >
-                <input 
-                    type="url" 
-                    id="input-capa" 
-                    placeholder="URL da capa (imagem)" 
-                    required
-                    aria-label="URL da capa da música"
-                >
-                <button type="submit">Adicionar Música</button>
-            </form>
-        </section>
-        <!-- Copilot: Section com id específico onde o JavaScript vai inserir as músicas dinamicamente -->
-        <section id="lista-de-musicas">
-            <!-- Copilot: Este espaço será preenchido via JavaScript com os cards de música -->
-        </section>
-    </main>
-
-    <!-- Copilot: Footer é o rodapé com informações complementares -->
-    <footer>
-        <p>&copy; 2025 Music Player - Projeto de Desenvolvimento Web</p>
-        <p>Desenvolvido por Victor Rodrigues</p>
-    </footer>
+    </div>
 
     <!-- Copilot: Script carregado no final para garantir que o DOM está completamente carregado -->
     <script src="app.js"></script>
