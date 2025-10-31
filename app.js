@@ -2,18 +2,19 @@
    🎵 MUSIC PLAYER - Projeto Desenvolvimento Web
    
    Autor: Victor Rodrigues
-   Versão: 1.1 (Bugs Corrigidos - Pré-Deploy)
+   Versão: 2.0 (Menu Lateral Interativo)
    Data: Outubro 2025
    
    Tecnologias: HTML5, CSS3, JavaScript ES6+
    Deploy: Vercel
    
-   Correções Aplicadas (v1.1):
-   - Cards estáveis no hover (sem desaparecer)
-   - Animações otimizadas e sem conflitos
-   - Z-index e overflow corrigidos
-   - Grid alinhado sem deslocamentos
-   - Performance melhorada com will-change
+   Novidades v2.0:
+   - Layout dashboard com sidebar fixa à esquerda
+   - Menu lateral totalmente interativo
+   - Navegação entre seções (Home, Buscar, Adicionar Música)
+   - Sistema de mostrar/ocultar conteúdo dinamicamente
+   - Destaque visual do item ativo no menu
+   - Animações suaves entre transições
    ============================================ */
 
 /* ============================================
@@ -446,3 +447,291 @@ console.log("   ✓ Scale reduzido para 1.01 (mais profissional)");
 console.log("\n🚀 Projeto pronto para deploy na Vercel!");
 console.log("📋 Veja CHANGELOG.md para detalhes completos");
 console.log("==========================================\n");
+
+/* ============================================
+   COPILOT: MENU LATERAL INTERATIVO - Versão 2.0
+   ============================================ */
+
+/* 
+   Copilot: Sistema de navegação interativa do menu lateral
+   - Permite alternar entre seções: Home, Buscar e Adicionar Música
+   - Mostra/oculta conteúdo dinamicamente
+   - Atualiza visualmente qual item está ativo
+   - Usa transições suaves para melhor UX
+*/
+
+/* ---- Copilot: 1. SELEÇÃO DE ELEMENTOS DO DOM ---- */
+
+/* Copilot: Seleciona todos os itens do menu lateral */
+const navItems = document.querySelectorAll('.nav-item');
+
+/* Copilot: Seleciona as seções de conteúdo */
+const secaoFormulario = document.getElementById('secao-adicionar');
+const secaoLista = document.getElementById('secao-lista');
+const secaoBusca = document.querySelector('.busca-container');
+
+/* 
+   Copilot: O que são as seções?
+   - Home: Campo de busca + Lista de músicas
+   - Buscar: Apenas campo de busca + Resultados filtrados
+   - Adicionar: Apenas formulário de adicionar música
+*/
+
+/* ---- Copilot: 2. FUNÇÃO PRINCIPAL DE NAVEGAÇÃO ---- */
+
+/* 
+   Copilot: Função que controla qual seção é exibida
+   - Recebe um parâmetro indicando qual seção mostrar: 'home', 'buscar' ou 'adicionar'
+   - Oculta todas as seções primeiro
+   - Depois mostra apenas a seção solicitada
+   - Usa display: 'none' para ocultar e display: 'block' para mostrar
+*/
+function mostrarSecao(secao) {
+    /* Copilot: Log para debug - mostra qual seção está sendo ativada */
+    console.log(`🔄 Navegando para seção: ${secao}`);
+
+    /* ---- Copilot: Oculta todas as seções primeiro ---- */
+    
+    /* Copilot: Oculta o formulário de adicionar música */
+    secaoFormulario.style.display = 'none';
+    
+    /* Copilot: Oculta a lista de músicas */
+    secaoLista.style.display = 'none';
+    
+    /* Copilot: Oculta o campo de busca */
+    secaoBusca.style.display = 'none';
+
+    /* ---- Copilot: Mostra apenas a seção selecionada ---- */
+
+    /* 
+       Copilot: Switch case para verificar qual seção foi solicitada
+       - Mais legível que múltiplos if/else
+       - Cada case mostra os elementos específicos da seção
+    */
+    switch(secao) {
+        case 'home':
+            /* Copilot: Seção HOME - Mostra busca + lista de músicas */
+            secaoBusca.style.display = 'block'; // Mostra campo de busca
+            secaoLista.style.display = 'block'; // Mostra lista de músicas
+            
+            /* Copilot: Limpa o campo de busca e mostra todas as músicas */
+            campoBusca.value = '';
+            renderizarMusicas(); // Re-renderiza todas as músicas
+            
+            console.log('✅ Exibindo: Campo de busca + Lista de músicas');
+            break;
+
+        case 'buscar':
+            /* Copilot: Seção BUSCAR - Mostra apenas busca + resultados */
+            secaoBusca.style.display = 'block'; // Mostra campo de busca
+            secaoLista.style.display = 'block'; // Mostra área de resultados
+            
+            /* Copilot: Foca no campo de busca automaticamente para melhor UX */
+            setTimeout(() => campoBusca.focus(), 100); // Pequeno delay para garantir que está visível
+            
+            /* Copilot: Se o campo estiver vazio, mostra todas as músicas */
+            if (campoBusca.value.trim() === '') {
+                renderizarMusicas();
+            }
+            
+            console.log('✅ Exibindo: Campo de busca focado + Resultados');
+            break;
+
+        case 'adicionar':
+            /* Copilot: Seção ADICIONAR - Mostra apenas o formulário */
+            secaoFormulario.style.display = 'block'; // Mostra formulário
+            
+            /* Copilot: Foca no primeiro campo do formulário para melhor UX */
+            const inputTitulo = document.getElementById('input-titulo');
+            if (inputTitulo) {
+                setTimeout(() => inputTitulo.focus(), 100); // Pequeno delay para garantir que está visível
+            }
+            
+            console.log('✅ Exibindo: Formulário de adicionar música');
+            break;
+
+        default:
+            /* Copilot: Se não reconhecer a seção, mostra a Home por padrão */
+            console.warn('⚠️ Seção desconhecida, exibindo Home por padrão');
+            mostrarSecao('home');
+    }
+}
+
+/* ---- Copilot: 3. ATUALIZAÇÃO VISUAL DO MENU ---- */
+
+/* 
+   Copilot: Função que atualiza o destaque visual do item ativo
+   - Remove a classe 'active' de todos os itens
+   - Adiciona 'active' apenas no item clicado
+   - Isso permite aplicar estilos CSS especiais ao item ativo
+*/
+function atualizarMenuAtivo(itemClicado) {
+    /* Copilot: Remove 'active' de todos os itens do menu */
+    navItems.forEach(item => {
+        item.classList.remove('active'); // Remove classe de todos
+    });
+
+    /* Copilot: Adiciona 'active' apenas no item clicado */
+    itemClicado.classList.add('active');
+    
+    /* Copilot: Log para debug */
+    console.log('🎨 Menu atualizado - Item ativo:', itemClicado.querySelector('.nav-text').textContent);
+}
+
+/* ---- Copilot: 4. CONFIGURAÇÃO DOS EVENT LISTENERS ---- */
+
+/* 
+   Copilot: Adiciona evento de clique em cada item do menu
+   - querySelectorAll retorna uma NodeList (similar a um array)
+   - forEach percorre cada item e adiciona o evento
+   - Quando clicado, identifica qual seção mostrar e atualiza o visual
+*/
+navItems.forEach((item, index) => {
+    /* 
+       Copilot: addEventListener adiciona um evento de clique
+       - Primeiro parâmetro: tipo do evento ('click')
+       - Segundo parâmetro: função que executa ao clicar
+    */
+    item.addEventListener('click', function() {
+        /* Copilot: Identifica qual seção mostrar baseado no index do item */
+        let secao = '';
+        
+        /* 
+           Copilot: Determina a seção baseada na posição do item
+           - index 0 = Home
+           - index 1 = Buscar
+           - index 2 = Adicionar
+        */
+        if (index === 0) {
+            secao = 'home';
+        } else if (index === 1) {
+            secao = 'buscar';
+        } else if (index === 2) {
+            secao = 'adicionar';
+        }
+
+        /* Copilot: Atualiza o visual do menu (remove/adiciona classe 'active') */
+        atualizarMenuAtivo(this); // 'this' refere-se ao item clicado
+
+        /* Copilot: Mostra a seção correspondente */
+        mostrarSecao(secao);
+
+        /* Copilot: Log de feedback no console */
+        console.log(`✨ Navegação concluída para: ${secao.toUpperCase()}`);
+    });
+});
+
+/* ---- Copilot: 5. INICIALIZAÇÃO DA PÁGINA ---- */
+
+/* 
+   Copilot: Configura o estado inicial da página
+   - Executa quando a página carrega
+   - Define a seção Home como padrão
+   - Garante que o primeiro item do menu está marcado como ativo
+*/
+function inicializarPagina() {
+    console.log('\n🚀 ==========================================');
+    console.log('   INICIALIZANDO MENU INTERATIVO - v2.0');
+    console.log('==========================================');
+    
+    /* Copilot: Garante que o primeiro item (Home) está marcado como ativo */
+    if (navItems.length > 0) {
+        navItems[0].classList.add('active');
+    }
+
+    /* Copilot: Mostra a seção Home por padrão */
+    mostrarSecao('home');
+    
+    console.log('✅ Menu lateral interativo inicializado com sucesso!');
+    console.log('📍 Seção ativa: HOME');
+    console.log('🎯 Funcionalidades disponíveis:');
+    console.log('   • Home: Visualizar biblioteca completa');
+    console.log('   • Buscar: Filtrar músicas em tempo real');
+    console.log('   • Adicionar: Inserir novas músicas');
+    console.log('==========================================\n');
+}
+
+/* Copilot: Chama a função de inicialização quando a página carrega */
+inicializarPagina();
+
+/* ============================================
+   COPILOT: MELHORIAS DE UX NO MENU INTERATIVO
+   ============================================ */
+
+/* 
+   Copilot: Adiciona feedback visual ao adicionar música
+   - Após adicionar música com sucesso, volta automaticamente para Home
+   - Isso permite ao usuário ver imediatamente a música adicionada
+*/
+const formAdicionarOriginal = formAdicionar.addEventListener;
+formAdicionar.removeEventListener('submit', adicionarMusica); // Remove o listener antigo
+
+/* Copilot: Nova versão da função adicionarMusica com navegação automática */
+function adicionarMusicaComNavegacao(event) {
+    /* Copilot: Impede o comportamento padrão do formulário */
+    event.preventDefault();
+
+    /* Copilot: Captura os valores digitados nos campos do formulário */
+    const titulo = document.getElementById('input-titulo').value.trim();
+    const artista = document.getElementById('input-artista').value.trim();
+    const capaUrl = document.getElementById('input-capa').value.trim();
+
+    /* Copilot: Validação básica - verifica se todos os campos estão preenchidos */
+    if (!titulo || !artista || !capaUrl) {
+        alert('❌ Por favor, preencha todos os campos!');
+        return;
+    }
+
+    /* Copilot: Cria um novo objeto música com os dados fornecidos */
+    const novaMusica = {
+        titulo: titulo,
+        artista: artista,
+        capaUrl: capaUrl
+    };
+
+    /* Copilot: Adiciona o novo objeto ao array 'musicas' */
+    musicas.push(novaMusica);
+
+    /* Copilot: Limpa os campos do formulário após adicionar */
+    formAdicionar.reset();
+
+    /* Copilot: Feedback visual moderno com alerta animado */
+    console.log(`✅ Música "${titulo}" de ${artista} adicionada com sucesso!`);
+    mostrarAlerta(`Música "${titulo}" adicionada à sua biblioteca!`);
+
+    /* 
+       Copilot: MELHORIA DE UX - Navega automaticamente para Home
+       - Aguarda 1 segundo para o usuário ver o alerta
+       - Depois volta para Home para mostrar a música adicionada
+    */
+    setTimeout(() => {
+        /* Copilot: Atualiza o menu visual */
+        atualizarMenuAtivo(navItems[0]); // Marca Home como ativo
+        
+        /* Copilot: Mostra a seção Home */
+        mostrarSecao('home');
+        
+        console.log('🏠 Retornando para Home - Nova música adicionada!');
+    }, 1500); // 1.5 segundos de delay para melhor UX
+}
+
+/* Copilot: Registra o novo event listener com navegação automática */
+formAdicionar.addEventListener('submit', adicionarMusicaComNavegacao);
+
+/* ============================================
+   COPILOT: CONFIRMAÇÃO FINAL
+   ============================================ */
+
+console.log('\n✨ ==========================================');
+console.log('   MENU LATERAL INTERATIVO - CONCLUÍDO');
+console.log('==========================================');
+console.log('✅ Todas as funcionalidades implementadas:');
+console.log('   ✓ Navegação entre seções (Home, Buscar, Adicionar)');
+console.log('   ✓ Destaque visual do item ativo');
+console.log('   ✓ Mostrar/ocultar conteúdo dinamicamente');
+console.log('   ✓ Foco automático em campos relevantes');
+console.log('   ✓ Navegação automática após adicionar música');
+console.log('   ✓ Transições suaves com animações CSS');
+console.log('   ✓ Responsividade mantida');
+console.log('\n🎨 Experiência do usuário otimizada!');
+console.log('==========================================\n');
